@@ -5,8 +5,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "docusaurus build",
-    "build-serve": "docusaurus build && docusaurus serve",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 DOCUSAURUS_SSG_WORKER_THREAD_COUNT=1 docusaurus build",
+    "build-serve": "npm run build && docusaurus serve",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -36,6 +36,7 @@
     "@docusaurus/module-type-aliases": "^3.9.2",
     "@docusaurus/tsconfig": "^3.9.2",
     "@docusaurus/types": "^3.9.2",
+    "cross-env": "^10.1.0",
     "fast-xml-parser": "^5.0.9",
     "markdown-table": "^3.0.4",
     "typescript": "~5.2.2"
